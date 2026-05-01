@@ -1,0 +1,32 @@
+{
+    "name": "eduplus/attendance",
+    "description": "PHP SDK for Eduplus Attendance - Centralized Attendance Data Collection System",
+    "type": "library",
+    "keywords": [
+        "eduplus",
+        "attendance",
+        "punch",
+        "biometric",
+        "api",
+        "sdk"
+    ],
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Md Mojahedul Islam",
+            "email": "dev.mojahedul@gmail.com",
+            "homepage": "https://md-mojahed.github.io"
+        }
+    ],
+    "require": {
+        "php": ">=7.4",
+        "guzzlehttp/guzzle": "^6.5|^7.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Eduplus\\": "src/"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
