@@ -214,8 +214,3 @@ if (empty($records)) {
 ## License
 
 MIT — see [LICENSE](LICENSE) file.
-
-## Support
-
-- Email: info@lighttechnologies.com.bd
-- Website: https://lighttechnologies.com.bd
