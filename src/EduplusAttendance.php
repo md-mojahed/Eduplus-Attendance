@@ -197,7 +197,7 @@ class EduplusAttendance
         try {
             $options = [
                 'headers' => [
-                    'api_key' => self::$apiKey,
+                    'api-key' => self::$apiKey,
                     'Accept' => 'application/json',
                 ],
             ];
