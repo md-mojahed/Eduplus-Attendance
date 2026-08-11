@@ -94,10 +94,6 @@ class EduplusAttendance
      */
     public function attendanceForDate($date, $filters = [])
     {
-        if (isset($filters['rules']) && is_array($filters['rules'])) {
-            $filters['rules'] = json_encode($filters['rules']);
-        }
-
         return $this->fetchData("/api/v1/attendance/{$date}", $filters);
     }
 
@@ -167,7 +163,10 @@ class EduplusAttendance
      */
     private function fetchData($endpoint, $params = [])
     {
-        $response = $this->request('GET', $endpoint, $params);
+        // POST + JSON body when there are filters (avoids URL/query-string length limits for
+        // large payloads like per-person `rules`); plain GET when there's nothing to send.
+        $method = !empty($params) ? 'POST' : 'GET';
+        $response = $this->request($method, $endpoint, $params);
 
         if (is_string($response)) {
             return [];
@@ -203,7 +202,10 @@ class EduplusAttendance
             ];
 
             if (!empty($params)) {
-                $options['query'] = $params;
+                // Sent as a JSON body (not a query string) so large payloads — e.g. per-person
+                // `rules` overrides for hundreds of people — don't hit URL/header length limits
+                // (Apache LimitRequestLine, nginx large_client_header_buffers, PHP max_input_vars).
+                $options['json'] = $params;
             }
 
             $response = $this->httpClient->request($method, self::$baseUrl . $endpoint, $options);
